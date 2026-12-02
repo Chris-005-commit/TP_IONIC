@@ -1,0 +1,7 @@
+{
+  "name": "Cafe Bruma",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
