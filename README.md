@@ -23,15 +23,17 @@ El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`)
 
 - **Pestaña Menú (`/tabs/menu`):**
   - Carga la carta en `ngOnInit` mostrando un indicador `ion-spinner` y manejo de errores con botón de reintento.
-  - Filtro por categorías (`Todos`, `Cafés`, `Pastelería`, `Salados`) con `ion-segment`.
+  - Buscador en tiempo real (`ion-searchbar`) combinado con filtro por categorías (`Todos`, `Cafés`, `Pastelería`, `Salados`) mediante `ion-segment`.
   - Tarjetas de producto (`ion-card`) con etiquetas (`ion-chip`, `ion-badge`) y controles `+` / `−` (`ion-button`).
 - **Pestaña Pedido (`/tabs/pedido`):**
   - Lista de productos agregados (`ion-list`, `ion-item`) con cálculo de subtotales y total general.
+  - Selector de sucursal de retiro (`ion-select`) sincronizado con `MenuService`.
   - Badge en vivo en la barra de pestañas con la cantidad total de unidades.
   - Confirmación y vaciado del pedido mediante `ion-alert` y notificación con `ion-toast`.
 - **Pestaña Sucursales (`/tabs/sucursales`):**
   - Carga las sucursales en `ngOnInit` con estados de carga y error.
   - Detalle desplegable por local mediante `ion-accordion-group` e `ion-accordion`, mostrando dirección, horarios, teléfono y servicios (`ion-chip`).
+  - Permite seleccionar la sucursal activa para retirar el pedido con notificación `ion-toast`.
 
 ## Cómo ejecutar el proyecto
 
