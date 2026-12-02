@@ -15,9 +15,16 @@ export class MenuPage implements OnInit, OnDestroy {
   productos: ProductoMenu[] = [];
   productosFiltrados: ProductoMenu[] = [];
   categoriaSeleccionada = 'todos';
+  terminoBusqueda = '';
 
   cargando = false;
   errorCarga: string | null = null;
+
+  private readonly iconosPorCategoria: Record<string, string> = {
+    cafes: 'cafe-outline',
+    pasteleria: 'sparkles-outline',
+    salados: 'restaurant-outline',
+  };
 
   private suscripcionPedido?: Subscription;
 
@@ -60,14 +67,42 @@ export class MenuPage implements OnInit, OnDestroy {
     }
   }
 
+  onBuscar(event: CustomEvent): void {
+    const valor = event.detail.value;
+    this.terminoBusqueda = typeof valor === 'string' ? valor : '';
+    this.filtrarProductos();
+  }
+
+  limpiarBusqueda(): void {
+    this.terminoBusqueda = '';
+    this.filtrarProductos();
+  }
+
+  limpiarFiltros(): void {
+    this.categoriaSeleccionada = 'todos';
+    this.terminoBusqueda = '';
+    this.filtrarProductos();
+  }
+
   filtrarProductos(): void {
-    if (this.categoriaSeleccionada === 'todos') {
-      this.productosFiltrados = [...this.productos];
-      return;
-    }
-    this.productosFiltrados = this.productos.filter(
-      (producto) => producto.categoria === this.categoriaSeleccionada
-    );
+    const texto = this.terminoBusqueda.trim().toLowerCase();
+
+    this.productosFiltrados = this.productos.filter((producto) => {
+      const coincideCategoria =
+        this.categoriaSeleccionada === 'todos' ||
+        producto.categoria === this.categoriaSeleccionada;
+
+      const coincideTexto =
+        !texto ||
+        producto.nombre.toLowerCase().includes(texto) ||
+        producto.descripcion.toLowerCase().includes(texto);
+
+      return coincideCategoria && coincideTexto;
+    });
+  }
+
+  obtenerIconoCategoria(categoria: string): string {
+    return this.iconosPorCategoria[categoria] || 'pricetag-outline';
   }
 
   agregar(producto: ProductoMenu): void {

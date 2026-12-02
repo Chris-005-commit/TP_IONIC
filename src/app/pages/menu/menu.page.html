@@ -5,8 +5,14 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div class="banner" *ngIf="negocio">
-    <p class="eslogan">{{ negocio.eslogan }}</p>
+  <div class="hero-banner" *ngIf="negocio">
+    <div class="hero-icono">
+      <ion-icon name="cafe-outline" color="primary"></ion-icon>
+    </div>
+    <div>
+      <h2 class="hero-titulo">{{ negocio.nombre }}</h2>
+      <p class="eslogan">{{ negocio.eslogan }}</p>
+    </div>
   </div>
 
   <!-- Indicador de carga -->
@@ -30,8 +36,17 @@
 
   <!-- Contenido principal del menú -->
   <ng-container *ngIf="!cargando && !errorCarga">
-    <div class="segment-wrapper" *ngIf="categorias.length > 0">
+    <div class="filtros-wrapper">
+      <ion-searchbar
+        placeholder="Buscar café, pastelería o salados..."
+        [value]="terminoBusqueda"
+        [debounce]="150"
+        (ionInput)="onBuscar($event)"
+        (ionClear)="limpiarBusqueda()"
+      ></ion-searchbar>
+
       <ion-segment
+        *ngIf="categorias.length > 0"
         [value]="categoriaSeleccionada"
         (ionChange)="onCategoriaChange($event)"
         scrollable="true"
@@ -45,24 +60,42 @@
       </ion-segment>
     </div>
 
-    <div class="lista-productos">
+    <!-- Sin resultados para el filtro actual -->
+    <ion-card
+      *ngIf="productosFiltrados.length === 0"
+      class="sin-resultados-card"
+    >
+      <ion-card-content>
+        <ion-icon name="search-outline" color="medium"></ion-icon>
+        <p>No encontramos productos que coincidan con tu búsqueda.</p>
+        <ion-button fill="outline" color="primary" (click)="limpiarFiltros()">
+          Ver toda la carta
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="lista-productos" *ngIf="productosFiltrados.length > 0">
       <ion-card
         *ngFor="let producto of productosFiltrados"
         class="producto-card"
+        [class.producto-activo]="obtenerCantidad(producto.id) > 0"
       >
         <ion-card-header>
           <div class="chips-row">
             <ion-chip *ngIf="producto.etiqueta" color="secondary" outline="true">
+              <ion-icon [name]="obtenerIconoCategoria(producto.categoria)"></ion-icon>
               <ion-label>{{ producto.etiqueta }}</ion-label>
             </ion-chip>
             <ion-badge color="warning" *ngIf="producto.destacado">
               Destacado
             </ion-badge>
           </div>
-          <ion-card-title>{{ producto.nombre }}</ion-card-title>
-          <ion-card-subtitle>
-            $ {{ producto.precio | number:'1.0-0' }}
-          </ion-card-subtitle>
+          <div class="titulo-precio">
+            <ion-card-title>{{ producto.nombre }}</ion-card-title>
+            <span class="precio-pill">
+              $ {{ producto.precio | number:'1.0-0' }}
+            </span>
+          </div>
         </ion-card-header>
 
         <ion-card-content>
