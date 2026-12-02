@@ -10,6 +10,7 @@
 
 .error-card {
   margin: 16px;
+  border-radius: 14px;
 }
 
 .sucursales-wrapper {
@@ -30,4 +31,8 @@
 .servicios-chips ion-chip {
   margin: 0;
   font-size: 0.8rem;
+}
+
+.boton-retiro {
+  margin-top: 14px;
 }

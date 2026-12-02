@@ -37,6 +37,13 @@
             <h2>{{ sucursal.nombre }}</h2>
             <p>{{ sucursal.barrio }}</p>
           </ion-label>
+          <ion-badge
+            slot="end"
+            color="success"
+            *ngIf="esSucursalSeleccionada(sucursal.id)"
+          >
+            Retiro
+          </ion-badge>
         </ion-item>
 
         <div class="ion-padding detalle-sucursal" slot="content">
@@ -75,8 +82,32 @@
               <ion-label>{{ servicio }}</ion-label>
             </ion-chip>
           </div>
+
+          <ion-button
+            class="boton-retiro"
+            expand="block"
+            color="primary"
+            [fill]="esSucursalSeleccionada(sucursal.id) ? 'outline' : 'solid'"
+            [disabled]="esSucursalSeleccionada(sucursal.id)"
+            (click)="elegirParaRetiro(sucursal)"
+          >
+            {{
+              esSucursalSeleccionada(sucursal.id)
+                ? 'Sucursal seleccionada para retiro'
+                : 'Elegir para retirar aquí'
+            }}
+          </ion-button>
         </div>
       </ion-accordion>
     </ion-accordion-group>
   </div>
+
+  <ion-toast
+    [isOpen]="toastAbierto"
+    [message]="mensajeToast"
+    [duration]="2500"
+    position="bottom"
+    color="success"
+    (didDismiss)="toastAbierto = false"
+  ></ion-toast>
 </ion-content>
