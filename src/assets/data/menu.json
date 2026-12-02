@@ -1,0 +1,133 @@
+{
+  "negocio": {
+    "nombre": "Café Bruma",
+    "eslogan": "Café de especialidad y pastelería artesanal"
+  },
+  "categorias": [
+    { "id": "todos", "nombre": "Todos" },
+    { "id": "cafes", "nombre": "Cafés" },
+    { "id": "pasteleria", "nombre": "Pastelería" },
+    { "id": "salados", "nombre": "Salados" }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Espresso Doble",
+      "descripcion": "Blend de granos arábica tostado medio con notas a cacao y avellana.",
+      "precio": 2800,
+      "categoria": "cafes",
+      "etiqueta": "Clásico",
+      "destacado": false
+    },
+    {
+      "id": 2,
+      "nombre": "Flat White",
+      "descripcion": "Doble shot de espresso con microespuma sedosa de leche entera o vegetal.",
+      "precio": 3600,
+      "categoria": "cafes",
+      "etiqueta": "Más pedido",
+      "destacado": true
+    },
+    {
+      "id": 3,
+      "nombre": "Iced Caramel Latte",
+      "descripcion": "Espresso frío sobre hielo, leche cremosa y salsa artesanal de caramelo salado.",
+      "precio": 4200,
+      "categoria": "cafes",
+      "etiqueta": "Frío",
+      "destacado": true
+    },
+    {
+      "id": 4,
+      "nombre": "Matcha Latte",
+      "descripcion": "Té verde matcha ceremonial batido con leche vaporizada y un toque de miel.",
+      "precio": 4100,
+      "categoria": "cafes",
+      "etiqueta": "Sin café",
+      "destacado": false
+    },
+    {
+      "id": 5,
+      "nombre": "Medialuna de Manteca",
+      "descripcion": "Horneada cada mañana con masa laminada y almíbar suave de naranja.",
+      "precio": 1500,
+      "categoria": "pasteleria",
+      "etiqueta": "Recién horneado",
+      "destacado": false
+    },
+    {
+      "id": 6,
+      "nombre": "Roll de Canela",
+      "descripcion": "Bollo tierno con relleno de canela y azúcar mascabo, cubierto con glaseado de queso crema.",
+      "precio": 3400,
+      "categoria": "pasteleria",
+      "etiqueta": "Más pedido",
+      "destacado": true
+    },
+    {
+      "id": 7,
+      "nombre": "Cheesecake de Frutos Rojos",
+      "descripcion": "Base crocante de vainilla, crema suave de mascarpone y coulis casero de frutos del bosque.",
+      "precio": 4900,
+      "categoria": "pasteleria",
+      "etiqueta": "Porción",
+      "destacado": false
+    },
+    {
+      "id": 8,
+      "nombre": "Tostado de Jamón y Queso",
+      "descripcion": "En pan de masa madre artesanal con queso danbo fundido y manteca dorada.",
+      "precio": 4600,
+      "categoria": "salados",
+      "etiqueta": "Caliente",
+      "destacado": false
+    },
+    {
+      "id": 9,
+      "nombre": "Avocado Toast",
+      "descripcion": "Pan integral con palta pisada, huevo poché, semillas tostadas y aceite de oliva.",
+      "precio": 5400,
+      "categoria": "salados",
+      "etiqueta": "Vegetariano",
+      "destacado": true
+    },
+    {
+      "id": 10,
+      "nombre": "Bagel de Salmón y Queso Crema",
+      "descripcion": "Bagel con sésamo, queso crema con ciboulette, salmón ahumado y rúcula fresca.",
+      "precio": 6500,
+      "categoria": "salados",
+      "etiqueta": "Especial",
+      "destacado": false
+    }
+  ],
+  "sucursales": [
+    {
+      "id": 1,
+      "nombre": "Sucursal Centro",
+      "barrio": "Microcentro",
+      "direccion": "Av. Corrientes 1450",
+      "horario": "Lunes a Viernes de 07:30 a 20:30 · Sábados de 09:00 a 20:00",
+      "telefono": "+54 11 4321-8800",
+      "servicios": ["Wi-Fi de alta velocidad", "Mesas con enchufes", "Retiro en barra (Take Away)"]
+    },
+    {
+      "id": 2,
+      "nombre": "Sucursal Palermo",
+      "barrio": "Palermo Soho",
+      "direccion": "Gorriti 4820",
+      "horario": "Todos los días de 08:30 a 21:30",
+      "telefono": "+54 11 4832-5510",
+      "servicios": ["Patio al aire libre", "Pet Friendly", "Opciones sin TACC y veganas"]
+    },
+    {
+      "id": 3,
+      "nombre": "Sucursal Belgrano",
+      "barrio": "Belgrano",
+      "direccion": "Juramento 2190",
+      "horario": "Lunes a Domingos de 08:00 a 20:30",
+      "telefono": "+54 11 4784-3090",
+      "servicios": ["Zona de estudio silenciosa", "Café en grano para llevar", "Estacionamiento para bicis"]
+    }
+  ]
+}
