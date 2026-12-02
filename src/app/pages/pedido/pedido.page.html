@@ -59,6 +59,34 @@
       </ion-item>
     </ion-list>
 
+    <!-- Selector de sucursal de retiro -->
+    <ion-card class="retiro-card" *ngIf="sucursales.length > 0">
+      <ion-card-header>
+        <ion-card-subtitle>Punto de entrega</ion-card-subtitle>
+        <ion-card-title>Sucursal de retiro</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-select
+          label="Elegí dónde retirás"
+          labelPlacement="stacked"
+          interface="action-sheet"
+          cancelText="Cancelar"
+          [value]="sucursalSeleccionada?.id"
+          (ionChange)="onSucursalChange($event)"
+        >
+          <ion-select-option
+            *ngFor="let sucursal of sucursales"
+            [value]="sucursal.id"
+          >
+            {{ sucursal.nombre }} — {{ sucursal.direccion }}
+          </ion-select-option>
+        </ion-select>
+        <p class="horario-retiro" *ngIf="sucursalSeleccionada">
+          {{ sucursalSeleccionada.horario }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
     <!-- Resumen del pedido -->
     <ion-card class="resumen-card">
       <ion-card-header>
@@ -93,7 +121,7 @@
   <ion-alert
     [isOpen]="alertaConfirmarAbierta"
     header="Confirmar pedido"
-    [message]="'¿Deseás confirmar tu pedido por $' + totalImporte + '?'"
+    [message]="mensajeConfirmacion"
     [buttons]="botonesConfirmar"
     (didDismiss)="alertaConfirmarAbierta = false"
   ></ion-alert>

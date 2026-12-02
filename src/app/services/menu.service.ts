@@ -2,11 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { ItemPedido, MenuData, ProductoMenu } from '../models/menu.model';
+import {
+  ItemPedido,
+  MenuData,
+  ProductoMenu,
+  Sucursal,
+} from '../models/menu.model';
 
 /**
  * Servicio central encargado de obtener el menú y sucursales desde el JSON local
- * configurado en environments, y de administrar el estado del pedido actual.
+ * configurado en environments, y de administrar el estado del pedido y retiro.
  */
 @Injectable({
   providedIn: 'root',
@@ -15,8 +20,13 @@ export class MenuService {
   private readonly menuUrl = environment.menuDataUrl;
   private cacheMenu: MenuData | null = null;
   private readonly pedidoSubject = new BehaviorSubject<ItemPedido[]>([]);
+  private readonly sucursalRetiroSubject = new BehaviorSubject<Sucursal | null>(
+    null
+  );
 
   readonly pedido$: Observable<ItemPedido[]> = this.pedidoSubject.asObservable();
+  readonly sucursalRetiro$: Observable<Sucursal | null> =
+    this.sucursalRetiroSubject.asObservable();
 
   constructor(private http: HttpClient) {}
 
@@ -32,8 +42,24 @@ export class MenuService {
     return this.http.get<MenuData>(this.menuUrl).pipe(
       tap((datos) => {
         this.cacheMenu = datos;
+        if (!this.sucursalRetiroSubject.value && datos.sucursales.length > 0) {
+          this.sucursalRetiroSubject.next(datos.sucursales[0]);
+        }
       })
     );
+  }
+
+  seleccionarSucursalRetiro(sucursal: Sucursal): void {
+    this.sucursalRetiroSubject.next(sucursal);
+  }
+
+  seleccionarSucursalRetiroPorId(sucursalId: number): void {
+    const encontrada = this.cacheMenu?.sucursales.find(
+      (sucursal) => sucursal.id === sucursalId
+    );
+    if (encontrada) {
+      this.sucursalRetiroSubject.next(encontrada);
+    }
   }
 
   agregarProducto(producto: ProductoMenu): void {

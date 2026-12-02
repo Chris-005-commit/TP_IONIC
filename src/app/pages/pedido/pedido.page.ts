@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ItemPedido, ProductoMenu } from '../../models/menu.model';
+import { ItemPedido, ProductoMenu, Sucursal } from '../../models/menu.model';
 import { MenuService } from '../../services/menu.service';
 
 @Component({
@@ -11,6 +11,8 @@ import { MenuService } from '../../services/menu.service';
 })
 export class PedidoPage implements OnInit, OnDestroy {
   itemsPedido: ItemPedido[] = [];
+  sucursales: Sucursal[] = [];
+  sucursalSeleccionada: Sucursal | null = null;
   totalUnidades = 0;
   totalImporte = 0;
 
@@ -47,20 +49,53 @@ export class PedidoPage implements OnInit, OnDestroy {
     },
   ];
 
-  private suscripcionPedido?: Subscription;
+  private readonly suscripciones = new Subscription();
 
   constructor(private menuService: MenuService) {}
 
   ngOnInit(): void {
-    this.suscripcionPedido = this.menuService.pedido$.subscribe((items) => {
-      this.itemsPedido = items;
-      this.totalUnidades = this.menuService.obtenerTotalUnidades();
-      this.totalImporte = this.menuService.obtenerTotalImporte();
-    });
+    this.suscripciones.add(
+      this.menuService.obtenerDatosMenu().subscribe({
+        next: (datos) => {
+          this.sucursales = datos.sucursales;
+        },
+        error: () => {
+          this.sucursales = [];
+        },
+      })
+    );
+
+    this.suscripciones.add(
+      this.menuService.pedido$.subscribe((items) => {
+        this.itemsPedido = items;
+        this.totalUnidades = this.menuService.obtenerTotalUnidades();
+        this.totalImporte = this.menuService.obtenerTotalImporte();
+      })
+    );
+
+    this.suscripciones.add(
+      this.menuService.sucursalRetiro$.subscribe((sucursal) => {
+        this.sucursalSeleccionada = sucursal;
+      })
+    );
   }
 
   ngOnDestroy(): void {
-    this.suscripcionPedido?.unsubscribe();
+    this.suscripciones.unsubscribe();
+  }
+
+  get mensajeConfirmacion(): string {
+    const destino = this.sucursalSeleccionada
+      ? ` para retirar en ${this.sucursalSeleccionada.nombre} (${this.sucursalSeleccionada.direccion})`
+      : '';
+    return `¿Deseás confirmar tu pedido por $${this.totalImporte}${destino}?`;
+  }
+
+  onSucursalChange(event: CustomEvent): void {
+    const sucursalId = Number(event.detail.value);
+    if (!Number.isNaN(sucursalId)) {
+      this.menuService.seleccionarSucursalRetiroPorId(sucursalId);
+    }
   }
 
   agregar(producto: ProductoMenu): void {
@@ -81,8 +116,11 @@ export class PedidoPage implements OnInit, OnDestroy {
 
   private confirmarPedido(): void {
     const totalConfirmado = this.totalImporte;
+    const sucursalTexto = this.sucursalSeleccionada
+      ? ` Retirá en ${this.sucursalSeleccionada.nombre}.`
+      : ' Podés retirarlo en barra.';
     this.menuService.vaciarPedido();
-    this.mensajeToast = `¡Pedido confirmado por $${totalConfirmado}! Podés retirarlo en barra.`;
+    this.mensajeToast = `¡Pedido confirmado por $${totalConfirmado}!${sucursalTexto}`;
     this.toastAbierto = true;
   }
 
