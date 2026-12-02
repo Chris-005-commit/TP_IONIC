@@ -4,6 +4,114 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <p>Resumen de tu pedido actual.</p>
+<ion-content [fullscreen]="true">
+  <!-- Estado vacío -->
+  <ion-card *ngIf="itemsPedido.length === 0" class="vacio-card">
+    <ion-card-header>
+      <ion-icon name="receipt-outline" class="vacio-icono" color="medium"></ion-icon>
+      <ion-card-title>Tu pedido está vacío</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Agregá cafés, pastelería o salados desde la pestaña Menú.</p>
+      <ion-button expand="block" color="primary" routerLink="/tabs/menu">
+        Ir al Menú
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de productos en el pedido -->
+  <ng-container *ngIf="itemsPedido.length > 0">
+    <ion-list inset="true">
+      <ion-item *ngFor="let item of itemsPedido">
+        <ion-label>
+          <h2>{{ item.producto.nombre }}</h2>
+          <p>
+            $ {{ item.producto.precio | number:'1.0-0' }} c/u · Subtotal:
+            <strong>
+              $ {{ item.producto.precio * item.cantidad | number:'1.0-0' }}
+            </strong>
+          </p>
+        </ion-label>
+
+        <div slot="end" class="controles-item">
+          <ion-button
+            fill="outline"
+            size="small"
+            color="primary"
+            (click)="quitar(item.producto.id)"
+            aria-label="Quitar unidad"
+          >
+            −
+          </ion-button>
+
+          <ion-badge color="primary">{{ item.cantidad }}</ion-badge>
+
+          <ion-button
+            fill="solid"
+            size="small"
+            color="primary"
+            (click)="agregar(item.producto)"
+            aria-label="Agregar unidad"
+          >
+            +
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <!-- Resumen del pedido -->
+    <ion-card class="resumen-card">
+      <ion-card-header>
+        <ion-card-subtitle>
+          {{ totalUnidades }}
+          {{ totalUnidades === 1 ? 'producto' : 'productos' }}
+        </ion-card-subtitle>
+        <ion-card-title>
+          Total: $ {{ totalImporte | number:'1.0-0' }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content class="acciones-pedido">
+        <ion-button
+          expand="block"
+          color="primary"
+          (click)="abrirAlertaConfirmar()"
+        >
+          Confirmar pedido
+        </ion-button>
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="medium"
+          (click)="abrirAlertaVaciar()"
+        >
+          Vaciar pedido
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <ion-alert
+    [isOpen]="alertaConfirmarAbierta"
+    header="Confirmar pedido"
+    [message]="'¿Deseás confirmar tu pedido por $' + totalImporte + '?'"
+    [buttons]="botonesConfirmar"
+    (didDismiss)="alertaConfirmarAbierta = false"
+  ></ion-alert>
+
+  <ion-alert
+    [isOpen]="alertaVaciarAbierta"
+    header="Vaciar pedido"
+    message="¿Querés quitar todos los productos del pedido actual?"
+    [buttons]="botonesVaciar"
+    (didDismiss)="alertaVaciarAbierta = false"
+  ></ion-alert>
+
+  <ion-toast
+    [isOpen]="toastAbierto"
+    [message]="mensajeToast"
+    [duration]="3000"
+    position="bottom"
+    color="success"
+    (didDismiss)="toastAbierto = false"
+  ></ion-toast>
 </ion-content>

@@ -4,6 +4,79 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <p>Nuestros locales de Café Bruma.</p>
+<ion-content [fullscreen]="true">
+  <!-- Indicador de carga -->
+  <div class="estado-centro" *ngIf="cargando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando sucursales...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-card *ngIf="!cargando && errorCarga" color="light" class="error-card">
+    <ion-card-header>
+      <ion-card-title>Ocurrió un problema</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ errorCarga }}</p>
+      <ion-button expand="block" color="primary" (click)="cargarSucursales(true)">
+        Reintentar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Acordeón de sucursales -->
+  <div class="sucursales-wrapper" *ngIf="!cargando && !errorCarga">
+    <ion-accordion-group [value]="'sucursal-' + sucursales[0]?.id">
+      <ion-accordion
+        *ngFor="let sucursal of sucursales"
+        [value]="'sucursal-' + sucursal.id"
+      >
+        <ion-item slot="header" color="light">
+          <ion-icon name="storefront-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h2>{{ sucursal.nombre }}</h2>
+            <p>{{ sucursal.barrio }}</p>
+          </ion-label>
+        </ion-item>
+
+        <div class="ion-padding detalle-sucursal" slot="content">
+          <ion-list lines="none">
+            <ion-item>
+              <ion-icon name="location-outline" slot="start" color="secondary"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Dirección</h3>
+                <p>{{ sucursal.direccion }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon name="time-outline" slot="start" color="secondary"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Horarios</h3>
+                <p>{{ sucursal.horario }}</p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon name="call-outline" slot="start" color="secondary"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Teléfono</h3>
+                <p>{{ sucursal.telefono }}</p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+
+          <div class="servicios-chips">
+            <ion-chip
+              *ngFor="let servicio of sucursal.servicios"
+              color="primary"
+              outline="true"
+            >
+              <ion-label>{{ servicio }}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
 </ion-content>

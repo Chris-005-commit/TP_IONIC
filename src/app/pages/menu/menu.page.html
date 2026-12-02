@@ -1,9 +1,104 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
-    <ion-title>Menú</ion-title>
+    <ion-title>{{ negocio?.nombre || 'Café Bruma' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <p>Cargando carta de Café Bruma...</p>
+<ion-content [fullscreen]="true">
+  <div class="banner" *ngIf="negocio">
+    <p class="eslogan">{{ negocio.eslogan }}</p>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="estado-centro" *ngIf="cargando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando carta...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-card *ngIf="!cargando && errorCarga" color="light" class="error-card">
+    <ion-card-header>
+      <ion-card-title>Ocurrió un problema</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ errorCarga }}</p>
+      <ion-button expand="block" color="primary" (click)="cargarMenu(true)">
+        Reintentar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Contenido principal del menú -->
+  <ng-container *ngIf="!cargando && !errorCarga">
+    <div class="segment-wrapper" *ngIf="categorias.length > 0">
+      <ion-segment
+        [value]="categoriaSeleccionada"
+        (ionChange)="onCategoriaChange($event)"
+        scrollable="true"
+      >
+        <ion-segment-button
+          *ngFor="let categoria of categorias"
+          [value]="categoria.id"
+        >
+          <ion-label>{{ categoria.nombre }}</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div class="lista-productos">
+      <ion-card
+        *ngFor="let producto of productosFiltrados"
+        class="producto-card"
+      >
+        <ion-card-header>
+          <div class="chips-row">
+            <ion-chip *ngIf="producto.etiqueta" color="secondary" outline="true">
+              <ion-label>{{ producto.etiqueta }}</ion-label>
+            </ion-chip>
+            <ion-badge color="warning" *ngIf="producto.destacado">
+              Destacado
+            </ion-badge>
+          </div>
+          <ion-card-title>{{ producto.nombre }}</ion-card-title>
+          <ion-card-subtitle>
+            $ {{ producto.precio | number:'1.0-0' }}
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="descripcion">{{ producto.descripcion }}</p>
+
+          <div class="controles-cantidad">
+            <ion-button
+              fill="outline"
+              size="small"
+              color="primary"
+              [disabled]="obtenerCantidad(producto.id) === 0"
+              (click)="quitar(producto.id)"
+              aria-label="Quitar unidad"
+            >
+              −
+            </ion-button>
+
+            <ion-badge
+              class="cantidad-badge"
+              [color]="obtenerCantidad(producto.id) > 0 ? 'primary' : 'medium'"
+            >
+              {{ obtenerCantidad(producto.id) }}
+            </ion-badge>
+
+            <ion-button
+              fill="solid"
+              size="small"
+              color="primary"
+              (click)="agregar(producto)"
+              aria-label="Agregar unidad"
+            >
+              +
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ng-container>
 </ion-content>
