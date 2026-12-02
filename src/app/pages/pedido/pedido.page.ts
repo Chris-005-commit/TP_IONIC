@@ -129,11 +129,13 @@ export class PedidoPage implements OnInit, OnDestroy {
     this.menuService.vaciarPedido();
     this.mensajeToast = `¡Pedido confirmado por $${totalConfirmado}!${sucursalTexto}`;
     this.toastAbierto = true;
+    this.cdr.markForCheck();
   }
 
   private vaciarPedido(): void {
     this.menuService.vaciarPedido();
     this.mensajeToast = 'Se vació el pedido.';
     this.toastAbierto = true;
+    this.cdr.markForCheck();
   }
 }
