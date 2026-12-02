@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { MenuService } from '../services/menu.service';
 
 @Component({
   selector: 'app-tabs',
@@ -6,8 +8,19 @@ import { Component } from '@angular/core';
   styleUrls: ['tabs.page.scss'],
   standalone: false,
 })
-export class TabsPage {
+export class TabsPage implements OnInit, OnDestroy {
+  totalUnidades = 0;
+  private suscripcion?: Subscription;
 
-  constructor() {}
+  constructor(private menuService: MenuService) {}
 
+  ngOnInit(): void {
+    this.suscripcion = this.menuService.pedido$.subscribe(() => {
+      this.totalUnidades = this.menuService.obtenerTotalUnidades();
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.suscripcion?.unsubscribe();
+  }
 }
