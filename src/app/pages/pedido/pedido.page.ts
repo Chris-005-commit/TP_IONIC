@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ItemPedido, ProductoMenu, Sucursal } from '../../models/menu.model';
 import { MenuService } from '../../services/menu.service';
@@ -51,16 +51,21 @@ export class PedidoPage implements OnInit, OnDestroy {
 
   private readonly suscripciones = new Subscription();
 
-  constructor(private menuService: MenuService) {}
+  constructor(
+    private menuService: MenuService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.suscripciones.add(
       this.menuService.obtenerDatosMenu().subscribe({
         next: (datos) => {
           this.sucursales = datos.sucursales;
+          this.cdr.markForCheck();
         },
         error: () => {
           this.sucursales = [];
+          this.cdr.markForCheck();
         },
       })
     );
@@ -70,12 +75,14 @@ export class PedidoPage implements OnInit, OnDestroy {
         this.itemsPedido = items;
         this.totalUnidades = this.menuService.obtenerTotalUnidades();
         this.totalImporte = this.menuService.obtenerTotalImporte();
+        this.cdr.markForCheck();
       })
     );
 
     this.suscripciones.add(
       this.menuService.sucursalRetiro$.subscribe((sucursal) => {
         this.sucursalSeleccionada = sucursal;
+        this.cdr.markForCheck();
       })
     );
   }

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CategoriaMenu, NegocioInfo, ProductoMenu } from '../../models/menu.model';
 import { MenuService } from '../../services/menu.service';
@@ -28,11 +28,16 @@ export class MenuPage implements OnInit, OnDestroy {
 
   private suscripcionPedido?: Subscription;
 
-  constructor(private menuService: MenuService) {}
+  constructor(
+    private menuService: MenuService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.cargarMenu();
-    this.suscripcionPedido = this.menuService.pedido$.subscribe();
+    this.suscripcionPedido = this.menuService.pedido$.subscribe(() => {
+      this.cdr.markForCheck();
+    });
   }
 
   ngOnDestroy(): void {
@@ -42,6 +47,7 @@ export class MenuPage implements OnInit, OnDestroy {
   cargarMenu(forzarRecarga = false): void {
     this.cargando = true;
     this.errorCarga = null;
+    this.cdr.markForCheck();
 
     this.menuService.obtenerDatosMenu(forzarRecarga).subscribe({
       next: (datos) => {
@@ -50,11 +56,13 @@ export class MenuPage implements OnInit, OnDestroy {
         this.productos = datos.productos;
         this.filtrarProductos();
         this.cargando = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.errorCarga =
           'No se pudo cargar la carta. Verificá los datos e intentá nuevamente.';
         this.cargando = false;
+        this.cdr.markForCheck();
       },
     });
   }

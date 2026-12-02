@@ -26,7 +26,9 @@
 
   <!-- Acordeón de sucursales -->
   <div class="sucursales-wrapper" *ngIf="!cargando && !errorCarga">
-    <ion-accordion-group [value]="'sucursal-' + sucursales[0]?.id">
+    <ion-accordion-group
+      [value]="sucursales.length > 0 ? 'sucursal-' + sucursales[0].id : undefined"
+    >
       <ion-accordion
         *ngFor="let sucursal of sucursales"
         [value]="'sucursal-' + sucursal.id"

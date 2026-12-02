@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { MenuService } from '../services/menu.service';
 
@@ -12,11 +12,15 @@ export class TabsPage implements OnInit, OnDestroy {
   totalUnidades = 0;
   private suscripcion?: Subscription;
 
-  constructor(private menuService: MenuService) {}
+  constructor(
+    private menuService: MenuService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.suscripcion = this.menuService.pedido$.subscribe(() => {
       this.totalUnidades = this.menuService.obtenerTotalUnidades();
+      this.cdr.markForCheck();
     });
   }
 

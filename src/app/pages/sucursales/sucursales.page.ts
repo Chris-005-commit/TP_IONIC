@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Sucursal } from '../../models/menu.model';
 import { MenuService } from '../../services/menu.service';
@@ -19,13 +19,17 @@ export class SucursalesPage implements OnInit, OnDestroy {
 
   private readonly suscripciones = new Subscription();
 
-  constructor(private menuService: MenuService) {}
+  constructor(
+    private menuService: MenuService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.cargarSucursales();
     this.suscripciones.add(
       this.menuService.sucursalRetiro$.subscribe((sucursal) => {
         this.sucursalActivaId = sucursal ? sucursal.id : null;
+        this.cdr.markForCheck();
       })
     );
   }
@@ -37,17 +41,20 @@ export class SucursalesPage implements OnInit, OnDestroy {
   cargarSucursales(forzarRecarga = false): void {
     this.cargando = true;
     this.errorCarga = null;
+    this.cdr.markForCheck();
 
     this.suscripciones.add(
       this.menuService.obtenerDatosMenu(forzarRecarga).subscribe({
         next: (datos) => {
           this.sucursales = datos.sucursales;
           this.cargando = false;
+          this.cdr.markForCheck();
         },
         error: () => {
           this.errorCarga =
             'No se pudieron cargar las sucursales. Intentá nuevamente.';
           this.cargando = false;
+          this.cdr.markForCheck();
         },
       })
     );
