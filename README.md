@@ -1,10 +1,10 @@
 # Café Bruma — Menú & Pedidos
 
-Aplicación móvil híbrida desarrollada con **Ionic + Angular** como proyecto final. Permite explorar la carta de una cafetería de especialidad y pastelería artesanal, filtrar productos por categoría, armar y confirmar un pedido, y consultar las sucursales disponibles.
+Aplicación móvil híbrida desarrollada con **Ionic + Angular** como proyecto final. Permite explorar la carta de una cafetería de especialidad y pastelería artesanal, buscar y filtrar productos por categoría, armar un pedido eligiendo la sucursal de retiro y consultar la información de cada local.
 
 ## Integrantes
 
-- **Christian Gonzalez** *(agregar aquí si participan otros integrantes del grupo)*
+- **Christian Gonzalez**
 
 ## Fuente de datos
 
@@ -17,9 +17,26 @@ La ruta del origen de datos se encuentra centralizada en los archivos de entorno
 - `src/environments/environment.ts` (`menuDataUrl: 'assets/data/menu.json'`)
 - `src/environments/environment.prod.ts` (`menuDataUrl: 'assets/data/menu.json'`)
 
-El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`), un servicio con `providedIn: 'root'` que utiliza `HttpClient` inyectado por constructor.
+El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`), un servicio con `providedIn: 'root'` que utiliza `HttpClient` inyectado por constructor y administra el estado compartido del pedido y de la sucursal de retiro.
 
-## Estructura y funcionalidades
+## Estructura del proyecto
+
+```text
+src/
+├── app/
+│   ├── models/        # Interfaces TypeScript (MenuData, ProductoMenu, Sucursal, ItemPedido)
+│   ├── pages/
+│   │   ├── menu/      # Pestaña Menú: carga en ngOnInit, buscador, categorías y carrito
+│   │   ├── pedido/    # Pestaña Pedido: resumen, selector de sucursal y confirmación
+│   │   └── sucursales/# Pestaña Sucursales: acordeón de locales y selección de retiro
+│   ├── services/      # MenuService + pruebas unitarias (menu.service.spec.ts)
+│   └── tabs/          # Navegación de 3 pestañas con íconos y badge en vivo
+├── assets/
+│   └── data/          # menu.json con productos, categorías y sucursales
+└── environments/      # environment.ts y environment.prod.ts con menuDataUrl
+```
+
+## Funcionalidades y componentes de Ionic utilizados
 
 - **Pestaña Menú (`/tabs/menu`):**
   - Carga la carta en `ngOnInit` mostrando un indicador `ion-spinner` y manejo de errores con botón de reintento.
@@ -43,7 +60,7 @@ El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`)
 - npm
 - Ionic CLI (`npm install -g @ionic/cli`)
 
-### Instalación y ejecución
+### Instalación, ejecución y verificación
 
 ```bash
 # 1. Instalar dependencias
@@ -57,15 +74,15 @@ npm start
 # 3. Compilar para producción
 npm run build
 
-# 4. Ejecutar linter y pruebas unitarias
+# 4. Ejecutar linter y pruebas unitarias (6 archivos / 10 tests)
 npm run lint
 npx ng test --watch=false
 ```
 
 ## Capturas de pantalla
 
-> **Nota:** Agregá acá las capturas de la app ejecutándose (`ionic serve`) antes de la entrega final (por ejemplo guardándolas en `docs/screenshots/`).
+> Para completar esta sección antes de la entrega final, ejecutá `ionic serve`, abrí la vista móvil en el navegador (`F12`) y guardá las capturas en `docs/screenshots/` como `menu.png`, `pedido.png` y `sucursales.png`.
 
 | Menú | Pedido | Sucursales |
 | :---: | :---: | :---: |
-| *(Captura de Menú)* | *(Captura de Pedido)* | *(Captura de Sucursales)* |
+| ![Menú](docs/screenshots/menu.png) | ![Pedido](docs/screenshots/pedido.png) | ![Sucursales](docs/screenshots/sucursales.png) |
