@@ -1,6 +1,6 @@
 # Café Bruma — Menú & Pedidos
 
-Aplicación móvil híbrida desarrollada con **Ionic + Angular** como proyecto final. Permite explorar la carta de una cafetería de especialidad y pastelería artesanal, buscar y filtrar productos por categoría, armar un pedido eligiendo la sucursal de retiro y consultar la información de cada local.
+Aplicación móvil híbrida desarrollada con **Ionic + Angular** como proyecto final. Permite explorar la carta de una cafetería de especialidad y pastelería artesanal, filtrar productos por categoría, armar y confirmar un pedido, y consultar las sucursales disponibles.
 
 ## Integrantes
 
@@ -17,26 +17,9 @@ La ruta del origen de datos se encuentra centralizada en los archivos de entorno
 - `src/environments/environment.ts` (`menuDataUrl: 'assets/data/menu.json'`)
 - `src/environments/environment.prod.ts` (`menuDataUrl: 'assets/data/menu.json'`)
 
-El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`), un servicio con `providedIn: 'root'` que utiliza `HttpClient` inyectado por constructor y administra el estado compartido del pedido y de la sucursal de retiro.
+El acceso se realiza mediante `MenuService` (`src/app/services/menu.service.ts`), un servicio con `providedIn: 'root'` que utiliza `HttpClient` inyectado por constructor.
 
-## Estructura del proyecto
-
-```text
-src/
-├── app/
-│   ├── models/        # Interfaces TypeScript (MenuData, ProductoMenu, Sucursal, ItemPedido)
-│   ├── pages/
-│   │   ├── menu/      # Pestaña Menú: carga en ngOnInit, buscador, categorías y carrito
-│   │   ├── pedido/    # Pestaña Pedido: resumen, selector de sucursal y confirmación
-│   │   └── sucursales/# Pestaña Sucursales: acordeón de locales y selección de retiro
-│   ├── services/      # MenuService + pruebas unitarias (menu.service.spec.ts)
-│   └── tabs/          # Navegación de 3 pestañas con íconos y badge en vivo
-├── assets/
-│   └── data/          # menu.json con productos, categorías y sucursales
-└── environments/      # environment.ts y environment.prod.ts con menuDataUrl
-```
-
-## Funcionalidades y componentes de Ionic utilizados
+## Estructura y funcionalidades
 
 - **Pestaña Menú (`/tabs/menu`):**
   - Carga la carta en `ngOnInit` mostrando un indicador `ion-spinner` y manejo de errores con botón de reintento.
@@ -56,11 +39,11 @@ src/
 
 ### Requisitos previos
 
-- Node.js (v20 o superior recomendado)
+- Node.js (versión compatible con la versión de Angular del proyecto)
 - npm
 - Ionic CLI (`npm install -g @ionic/cli`)
 
-### Instalación, ejecución y verificación
+### Instalación y ejecución
 
 ```bash
 # 1. Instalar dependencias
@@ -68,21 +51,46 @@ npm install
 
 # 2. Ejecutar en modo desarrollo en el navegador
 ionic serve
-# o también:
-npm start
 
 # 3. Compilar para producción
 npm run build
 
-# 4. Ejecutar linter y pruebas unitarias (6 archivos / 10 tests)
-npm run lint
-npx ng test --watch=false
 ```
+
+La aplicación se abre en `http://localhost:8100`. La compilación de producción genera los archivos en la carpeta `www/`.
 
 ## Capturas de pantalla
 
-> Para completar esta sección antes de la entrega final, ejecutá `ionic serve`, abrí la vista móvil en el navegador (`F12`) y guardá las capturas en `docs/screenshots/` como `menu.png`, `pedido.png` y `sucursales.png`.
+Las siguientes imágenes muestran las tres pestañas y las principales funcionalidades de la aplicación.
 
-| Menú | Pedido | Sucursales |
-| :---: | :---: | :---: |
-| ![Menú](docs/screenshots/menu.png) | ![Pedido](docs/screenshots/pedido.png) | ![Sucursales](docs/screenshots/sucursales.png) |
+### Menú general
+
+![Menú general](docs/screenshots/01-menu-general.webp)
+
+### Filtro de cafés
+
+![Filtro de cafés](docs/screenshots/02-filtro-cafes.webp)
+
+### Filtro de pastelería
+
+![Filtro de pastelería](docs/screenshots/03-filtro-pasteleria.webp)
+
+### Filtro de salados
+
+![Filtro de salados](docs/screenshots/04-filtro-salados.webp)
+
+### Búsqueda de productos
+
+![Búsqueda de productos](docs/screenshots/05-buscador.webp)
+
+### Pedido con productos y total
+
+![Pedido con productos y total](docs/screenshots/06-pedido.webp)
+
+### Sucursales y punto de retiro
+
+![Sucursales y punto de retiro](docs/screenshots/07-sucursales.webp)
+
+### Confirmación del pedido y estado vacío
+
+![Confirmación del pedido y estado vacío](docs/screenshots/08-pedido-confirmado.webp)
